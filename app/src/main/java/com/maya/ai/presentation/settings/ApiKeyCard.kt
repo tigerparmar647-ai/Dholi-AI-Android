@@ -8,6 +8,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.maya.ai.data.datastore.PreferencesManager
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 @Composable
@@ -16,21 +17,52 @@ fun ApiKeyCard() {
     val prefs = remember { PreferencesManager(context) }
     val scope = rememberCoroutineScope()
     var key by remember { mutableStateOf("") }
+    var baseUrl by remember { mutableStateOf("") }
+    var model by remember { mutableStateOf("") }
     var saved by remember { mutableStateOf(false) }
-    val current by prefs.openAIApiKey.collectAsState(initial = null)
+    val currentKey by prefs.openAIApiKey.collectAsState(initial = null)
+
+    LaunchedEffect(Unit) {
+        baseUrl = prefs.openAIBaseUrl.first()
+        model = prefs.openAIModel.first()
+    }
 
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text("OpenAI API Key", style = MaterialTheme.typography.titleMedium)
+            Text("AI API Settings", style = MaterialTheme.typography.titleMedium)
             Text(
-                if (current.isNullOrBlank()) "Abhi key set nahi hai" else "Key set hai",
+                if (currentKey.isNullOrBlank()) "Abhi key set nahi hai" else "Key set hai",
                 style = MaterialTheme.typography.bodySmall
+            )
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(
+                onClick = {
+                    baseUrl = "https://generativelanguage.googleapis.com/v1beta/openai"
+                    model = "gemini-flash-latest"
+                    saved = false
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Gemini preset") }
+            Spacer(Modifier.height(8.dp))
+            OutlinedTextField(
+                value = baseUrl,
+                onValueChange = { baseUrl = it; saved = false },
+                label = { Text("Base URL") },
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(Modifier.height(8.dp))
+            OutlinedTextField(
+                value = model,
+                onValueChange = { model = it; saved = false },
+                label = { Text("Model") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
             )
             Spacer(Modifier.height(8.dp))
             OutlinedTextField(
                 value = key,
                 onValueChange = { key = it; saved = false },
-                label = { Text("sk-...") },
+                label = { Text("API key (khaali = purani rahegi)") },
                 singleLine = true,
                 visualTransformation = PasswordVisualTransformation(),
                 modifier = Modifier.fillMaxWidth()
@@ -38,11 +70,15 @@ fun ApiKeyCard() {
             Spacer(Modifier.height(8.dp))
             Button(
                 onClick = {
-                    scope.launch { prefs.setOpenAIApiKey(key.trim()); saved = true }
+                    scope.launch {
+                        if (key.isNotBlank()) prefs.setOpenAIApiKey(key.trim())
+                        prefs.setOpenAIBaseUrl(baseUrl.trim().trimEnd('/'))
+                        prefs.setOpenAIModel(model.trim())
+                        saved = true
+                    }
                 },
-                enabled = key.isNotBlank(),
                 modifier = Modifier.fillMaxWidth()
-            ) { Text(if (saved) "Saved ✓" else "Save Key") }
+            ) { Text(if (saved) "Saved ✓" else "Save") }
         }
     }
 }
