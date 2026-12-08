@@ -110,7 +110,7 @@ class PreferencesManager(private val context: Context) {
     }
 
     val wakeWord: Flow<String> = context.dataStore.data.map { 
-        it[WAKE_WORD] ?: "Hey Maya" 
+        it[WAKE_WORD] ?: "Hey Dholi" 
     }
     suspend fun setWakeWord(word: String) {
         context.dataStore.edit { it[WAKE_WORD] = word }

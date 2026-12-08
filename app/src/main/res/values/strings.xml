@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Maya AI</string>
-    <string name="accessibility_service_description">Maya AI Accessibility Service enables UI automation, allowing Maya to interact with apps, read screen content, and perform actions on your behalf.</string>
+    <string name="app_name">Dholi AI</string>
+    <string name="accessibility_service_description">Dholi AI Accessibility Service enables UI automation, allowing Dholi to interact with apps, read screen content, and perform actions on your behalf.</string>
     
     <!-- Permission Messages -->
     <string name="permission_audio_rationale">Microphone access is required for voice commands and wake word detection.</string>
@@ -22,11 +22,11 @@
     <string name="settings_automation">Automation</string>
     <string name="settings_advanced">Advanced</string>
     
-    <string name="setting_maya_active">Maya Active</string>
-    <string name="setting_maya_active_desc">Enable Maya AI assistant</string>
+    <string name="setting_maya_active">Dholi Active</string>
+    <string name="setting_maya_active_desc">Enable Dholi AI assistant</string>
     
     <string name="setting_wake_word">Wake Word Detection</string>
-    <string name="setting_wake_word_desc">Listen for \"Hey Maya\"</string>
+    <string name="setting_wake_word_desc">Listen for \"Hey Dholi\"</string>
     
     <string name="setting_tts">Text-to-Speech</string>
     <string name="setting_tts_desc">Enable voice responses</string>
@@ -38,7 +38,7 @@
     <string name="setting_floating_bubble_desc">Show floating assistant bubble</string>
     
     <string name="setting_auto_start">Auto-start on Boot</string>
-    <string name="setting_auto_start_desc">Start Maya when device boots</string>
+    <string name="setting_auto_start_desc">Start Dholi when device boots</string>
     
     <string name="setting_root_access">Root Access</string>
     <string name="setting_root_access_desc">Enable root shell access</string>
@@ -51,9 +51,9 @@
     <string name="ai_provider_cartesia">Cartesia AI</string>
     
     <!-- Notifications -->
-    <string name="notification_voice_assistant">Maya AI Voice Assistant</string>
+    <string name="notification_voice_assistant">Dholi AI Voice Assistant</string>
     <string name="notification_voice_assistant_desc">Voice assistant is running</string>
-    <string name="notification_floating_bubble">Maya AI Floating Bubble</string>
+    <string name="notification_floating_bubble">Dholi AI Floating Bubble</string>
     <string name="notification_floating_bubble_desc">Floating bubble is active</string>
     
     <!-- Voice Responses -->
@@ -63,7 +63,7 @@
     <string name="voice_error">Sorry, I encountered an error</string>
     
     <!-- Actions -->
-    <string name="action_toggle_maya">Toggle Maya</string>
+    <string name="action_toggle_maya">Toggle Dholi</string>
     <string name="action_start_listening">Start Listening</string>
     <string name="action_stop_listening">Stop Listening</string>
 </resources>

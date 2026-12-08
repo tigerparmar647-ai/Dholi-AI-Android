@@ -9,11 +9,11 @@ import kotlinx.coroutines.launch
 
 /**
  * Simple wake word detector
- * Listens for wake words like "Hey Maya" in the recognized speech
+ * Listens for wake words like "Hey Dholi" in the recognized speech
  */
 class WakeWordDetector(
     private val voiceRecognizer: VoiceRecognizer,
-    private val wakeWords: List<String> = listOf("hey maya", "maya", "ok maya")
+    private val wakeWords: List<String> = listOf("hey dholi", "dholi", "ok dholi")
 ) {
     private val scope = CoroutineScope(Dispatchers.Default)
     private var detectionJob: Job? = null

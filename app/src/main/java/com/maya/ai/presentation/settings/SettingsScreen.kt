@@ -27,6 +27,7 @@ fun SettingsScreen() {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
+        item { ApiKeyCard() }
         item {
             Text(
                 text = "General Settings",
@@ -38,8 +39,8 @@ fun SettingsScreen() {
         item {
             SettingCard {
                 SettingSwitchRow(
-                    title = "Maya Active",
-                    subtitle = "Enable Maya AI assistant",
+                    title = "Dholi Active",
+                    subtitle = "Enable Dholi AI assistant",
                     icon = Icons.Default.Power,
                     checked = mayaActive,
                     onCheckedChange = { mayaActive = it }
@@ -61,7 +62,7 @@ fun SettingsScreen() {
                 Column {
                     SettingSwitchRow(
                         title = "Wake Word Detection",
-                        subtitle = "Listen for \"Hey Maya\"",
+                        subtitle = "Listen for \"Hey Dholi\"",
                         icon = Icons.Default.RecordVoiceOver,
                         checked = wakeWordEnabled,
                         onCheckedChange = { wakeWordEnabled = it }

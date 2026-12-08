@@ -37,7 +37,7 @@ fun MainNavigation() {
             TopAppBar(
                 title = {
                     Text(
-                        text = "Maya AI",
+                        text = "Dholi AI",
                         style = MaterialTheme.typography.headlineMedium
                     )
                 },

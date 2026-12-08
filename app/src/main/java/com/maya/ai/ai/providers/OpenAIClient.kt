@@ -130,7 +130,7 @@ class OpenAIClient(
         messages.add(
             ChatMessage(
                 role = "system",
-                content = "You are Maya, a helpful AI assistant. You can control the phone, read messages, make calls, and help with various tasks. Be concise and friendly. Support both English and Bengali."
+                content = "You are Dholi, a helpful AI assistant. You can control the phone, read messages, make calls, and help with various tasks. Be concise and friendly. Support both English and Bengali."
             )
         )
 

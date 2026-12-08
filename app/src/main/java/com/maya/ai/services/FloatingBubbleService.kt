@@ -132,10 +132,10 @@ class FloatingBubbleService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "Maya Floating Bubble",
+                "Dholi Floating Bubble",
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Maya AI floating bubble service"
+                description = "Dholi AI floating bubble service"
                 setShowBadge(false)
             }
 
@@ -146,7 +146,7 @@ class FloatingBubbleService : Service() {
 
     private fun createNotification(): Notification {
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("Maya AI")
+            .setContentTitle("Dholi AI")
             .setContentText("Floating bubble is active")
             .setSmallIcon(R.drawable.ic_launcher_foreground)
             .setOngoing(true)

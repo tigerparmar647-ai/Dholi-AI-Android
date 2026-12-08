@@ -90,10 +90,10 @@ class VoiceAssistantService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "Maya Voice Assistant",
+                "Dholi Voice Assistant",
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Maya AI voice assistant service"
+                description = "Dholi AI voice assistant service"
                 setShowBadge(false)
             }
 
@@ -123,13 +123,13 @@ class VoiceAssistantService : Service() {
         )
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("Maya AI")
+            .setContentTitle("Dholi AI")
             .setContentText("Voice assistant is running")
             .setSmallIcon(R.drawable.ic_launcher_foreground)
             .setContentIntent(pendingIntent)
             .addAction(
                 R.drawable.ic_launcher_foreground,
-                "Toggle Maya",
+                "Toggle Dholi",
                 togglePendingIntent
             )
             .setOngoing(true)
